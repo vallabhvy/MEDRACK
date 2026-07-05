@@ -1,0 +1,17 @@
+# Ignore virtual environment
+biobert_env/
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# OS / editor files
+.DS_Store
+.vscode/
+.idea/

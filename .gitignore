@@ -1,0 +1,138 @@
+# =============================================================================
+# MEDRACK — root .gitignore
+# Monorepo containing: Spring Boot server, React client, Foundry contracts,
+# a Node helper package, and a Python (BioBERT) ML pipeline.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Secrets / environment
+# -----------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.env
+!**/.env.example
+**/.env
+!**/.env.example
+
+# Disabled nested git repositories (renamed from .git during monorepo flatten)
+.git.bak/
+**/.git.bak/
+
+# -----------------------------------------------------------------------------
+# Node / JavaScript (client + MedRackChain)
+# -----------------------------------------------------------------------------
+node_modules/
+**/node_modules/
+dist/
+dist-ssr/
+build/
+.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.pnpm-store/
+
+# -----------------------------------------------------------------------------
+# Java / Maven (MedRack_Server)
+# -----------------------------------------------------------------------------
+target/
+**/target/
+*.jar
+*.war
+*.ear
+!**/maven-wrapper.jar
+.mvn/timing.properties
+hs_err_pid*
+
+# -----------------------------------------------------------------------------
+# Foundry / Solidity (medrack-chain)
+# -----------------------------------------------------------------------------
+cache/
+out/
+build-artifacts/
+lib/
+broadcast/*/31337/
+broadcast/**/dry-run/
+docs/
+.foundry/
+
+# -----------------------------------------------------------------------------
+# Python / ML (medrack_model)
+# -----------------------------------------------------------------------------
+# Virtual environments
+biobert_env/
+venv/
+.venv/
+env/
+ENV/
+
+# Byte-compiled / caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Model weights, checkpoints, datasets & generated pipeline output
+# (these are large binaries / regenerated artifacts / bulk data — not source)
+models/
+model/models/
+datasets/
+outputs/
+model/outputs/
+archive/
+# Bulk ML input data (thousands of per-report json/txt files)
+model_inputs/
+model/model_inputs/
+json_inputs/
+model/json_inputs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.h5
+*.pkl
+*.joblib
+*.npy
+*.npz
+
+# Git LFS pointer store leftovers
+.git/lfs/
+
+# -----------------------------------------------------------------------------
+# IDE / Editor
+# -----------------------------------------------------------------------------
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# -----------------------------------------------------------------------------
+# OS
+# -----------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# -----------------------------------------------------------------------------
+# Logs & temp
+# -----------------------------------------------------------------------------
+logs/
+*.log
+*.tmp
+*.temp
